@@ -65,7 +65,7 @@ Mean ± standard deviation reported in the project summary:
 | Fingerprints | SVR | 0.563 ± 0.071 | 0.753 ± 0.076 | 0.606 ± 0.074 |
 | Fingerprints | Ridge | 0.698 ± 0.080 | 0.924 ± 0.076 | 0.406 ± 0.104 |
 
-The project script's displayed standard deviations may use sample standard deviation (ddof=1), whereas earlier summary values may have used population standard deviation (ddof=0). Before manuscript submission, select and state one convention, then regenerate all summary tables and figures consistently from the CSV.
+The project summary reports standard deviations using the sample standard deviation convention (ddof=1). The figure-generation script uses pandas' default sample standard deviation, and the nested SVR script explicitly calculates the sample standard deviation using the n−1 denominator. The same convention should be retained in any manuscript tables and figures derived from these results.
 
 The fingerprint SVR has the best mean baseline metrics in the reported table. Its MAE is close to fingerprint Random Forest, so the difference should not be described as statistically significant without a paired analysis.
 
@@ -79,7 +79,7 @@ The nested procedure uses five-fold GroupKFold within each outer training partit
 
 The outer test partition is not used for parameter selection.
 
-The nested results reported by the script are approximately MAE 0.583, RMSE 0.788 and R² 0.568. The displayed standard deviations should be recalculated under the same convention used for baseline results. Nested tuning did not outperform the baseline fingerprint SVR on the reported mean metrics.
+The nested results reported by the script are MAE 0.583 ± 0.073, RMSE 0.788 ± 0.062 and R² 0.568 ± 0.066. The standard deviations are sample standard deviations calculated across the ten outer splits. Nested tuning did not outperform the baseline fingerprint SVR on the reported mean metrics.
 
 This is a valid negative result. It should not be framed as proof that tuning is generally ineffective; it means the specified grid and nested procedure did not improve this dataset's baseline result.
 
