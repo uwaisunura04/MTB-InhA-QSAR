@@ -144,7 +144,7 @@ for metric in ["outer_mae", "outer_rmse", "outer_r2"]:
     values = [r[metric] for r in results]
     mean = sum(values) / len(values)
     sd = math.sqrt(
-        sum((x - mean) ** 2 for x in values) / len(values)
+        sum((x - mean) ** 2 for x in values) / (len(values) - 1)
     )
     print(metric, "| Mean:", round(mean, 3), "| SD:", round(sd, 3))
 

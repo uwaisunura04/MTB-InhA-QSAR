@@ -58,7 +58,7 @@ The 325 compounds comprise:
 
 Scaffold-based partitioning was used to reduce structural leakage between training and test compounds.
 
-Ten repeated scaffold-based splits were generated using `GroupShuffleSplit`, with a target test fraction of 20% and random state 42.
+Ten repeated scaffold-based splits were generated using `GroupShuffleSplit`, with a target test fraction of 20% of the scaffold groups and random state 42. Because groups contain different numbers of compounds, the realised compound-level test fractions vary across splits.
 
 No scaffold overlap occurred between training and test partitions in any of the ten splits.
 
@@ -72,7 +72,7 @@ The baseline comparison included:
 
 Each model was evaluated using molecular descriptors and Morgan fingerprints.
 
-A nested scaffold-aware SVR tuning procedure was also implemented. Five-fold `GroupKFold` validation was performed within each outer training partition, using Bemis–Murcko scaffolds as groups.
+A nested scaffold-aware SVR tuning procedure was also implemented using Morgan fingerprints. Five-fold `GroupKFold` validation was performed within each outer training partition, using Bemis–Murcko scaffolds as groups.
 
 Hyperparameter selection was based on mean inner-validation MAE.
 
@@ -95,7 +95,7 @@ Mean performance across the ten scaffold-based splits:
 | Morgan fingerprints | SVR | 0.563 ± 0.071 | 0.753 ± 0.076 | 0.606 ± 0.074 |
 | Morgan fingerprints | Ridge | 0.698 ± 0.080 | 0.924 ± 0.076 | 0.406 ± 0.104 |
 
-The fingerprint-based SVR achieved the lowest mean MAE and RMSE and the highest mean R² among the baseline configurations.
+The Morgan fingerprint-based SVR achieved the lowest mean MAE and RMSE and the highest mean R² among the baseline configurations. These are descriptive comparisons of mean performance across the ten splits; no statistical significance test was performed.
 
 The descriptor-based Ridge model showed substantial instability associated with an extreme descriptor outlier. A log-transformation sensitivity test on the Ipc descriptor reduced this instability, but Ridge remained less competitive than the leading nonlinear models.
 
@@ -105,9 +105,9 @@ Nested scaffold-aware tuning produced the following outer-test performance:
 
 | Metric | Mean ± SD |
 |---|---:|
-| MAE | 0.583 ± 0.069 |
-| RMSE | 0.788 ± 0.059 |
-| R² | 0.568 ± 0.062 |
+| MAE | 0.583 ± 0.073 |
+| RMSE | 0.788 ± 0.062 |
+| R² | 0.568 ± 0.066 |
 
 The tuned procedure did not improve mean outer-test performance relative to the baseline fingerprint SVR:
 
@@ -115,7 +115,7 @@ The tuned procedure did not improve mean outer-test performance relative to the 
 - Baseline RMSE: 0.753 ± 0.076.
 - Baseline R²: 0.606 ± 0.074.
 
-The tested hyperparameter search therefore provided no performance advantage over the baseline configuration in these repeated scaffold splits.
+The tested hyperparameter search therefore provided no performance advantage over the baseline fingerprint-SVR configuration in these repeated scaffold splits. The reported standard deviations describe variation across the ten outer splits and should not be interpreted as confidence intervals.
 
 ## 9. Applicability Domain
 
@@ -143,6 +143,19 @@ The 564 predictions include compounds appearing in more than one test split and 
 - Applicability-domain findings are descriptive and do not establish a validated prediction threshold.
 - Predictions represent computational estimates of biochemical IC50-derived potency. They do not establish whole-cell antimycobacterial activity, cellular target engagement, pharmacokinetics, safety or therapeutic efficacy.
 - No experimental validation is claimed in this project.
+
+
+## Supporting documentation
+
+Additional methodological and scientific documentation is available in `docs/`:
+
+- [Scientific rationale](docs/scientific_rationale.md)
+- [Literature review and research gap](docs/literature_review_and_research_gap.md)
+- [Methodological defence](docs/methodological_defence.md)
+- [Limitations and interpretation](docs/limitations_and_interpretation.md)
+- [Data dictionary](docs/data_dictionary.md)
+- [Computational environment](docs/computational_environment.md)
+- [References](docs/references.md)
 
 ## 11. Repository Structure
 
